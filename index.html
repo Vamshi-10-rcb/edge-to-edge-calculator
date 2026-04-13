@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Web Calculator</title>
+    <meta name="description" content="A modern, edge-to-edge web calculator beautifully built with vanilla HTML, CSS, and JS.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="calculator" id="calculator">
+        <section class="display" aria-label="Display">
+            <div class="previous-operand" id="previous-operand"></div>
+            <div class="current-operand" id="current-operand">0</div>
+        </section>
+        
+        <button class="btn action ac" data-action="clear" aria-label="All clear">AC</button>
+        <button class="btn action del" data-action="delete" aria-label="Delete">DEL</button>
+        <button class="btn operator" data-action="operator" data-val="/" aria-label="Divide">÷</button>
+        <button class="btn operator" data-action="operator" data-val="*" aria-label="Multiply">×</button>
+        
+        <button class="btn number" data-val="7">7</button>
+        <button class="btn number" data-val="8">8</button>
+        <button class="btn number" data-val="9">9</button>
+        <button class="btn operator" data-action="operator" data-val="-" aria-label="Subtract">−</button>
+        
+        <button class="btn number" data-val="4">4</button>
+        <button class="btn number" data-val="5">5</button>
+        <button class="btn number" data-val="6">6</button>
+        <button class="btn operator" data-action="operator" data-val="+" aria-label="Add">+</button>
+        
+        <button class="btn number" data-val="1">1</button>
+        <button class="btn number" data-val="2">2</button>
+        <button class="btn number" data-val="3">3</button>
+        <button class="btn operator equals btn-span-2-row" data-action="calculate" aria-label="Equals">=</button>
+        
+        <button class="btn number btn-span-2-col" data-val="0">0</button>
+        <button class="btn number" data-val=".">.</button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

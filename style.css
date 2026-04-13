@@ -1,0 +1,180 @@
+:root {
+    --bg-color: #000000;
+    --grid-gap-color: #0a0a0f;
+    
+    --btn-bg: #1e1e24;
+    --btn-color: #f8fafc;
+    --btn-hover: #2d2d3a;
+    --btn-active: #3f3f52;
+    
+    --action-bg: #262631;
+    --action-color: #fb7185;
+    --action-hover: #353545;
+    
+    --operator-bg: #262631;
+    --operator-color: #38bdf8;
+    --operator-hover: #353545;
+    
+    --equals-bg: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    --equals-color: #ffffff;
+    
+    --display-bg: #0b0b10;
+    --display-color: #ffffff;
+    --display-prev-color: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--grid-gap-color);
+}
+
+.calculator {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: minmax(100px, 1.8fr) repeat(5, 1fr);
+    gap: 1px;
+    background-color: var(--grid-gap-color);
+}
+
+.display {
+    grid-column: 1 / -1;
+    background-color: var(--display-bg);
+    color: var(--display-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 2rem;
+    word-break: break-all;
+    word-wrap: break-word;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.previous-operand {
+    font-size: 2rem;
+    color: var(--display-prev-color);
+    min-height: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.current-operand {
+    font-size: 5rem;
+    font-weight: 300;
+    letter-spacing: -1px;
+}
+
+.btn {
+    border: none;
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    font-size: 2.5rem;
+    font-weight: 400;
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, transform 0.05s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:active {
+    background-color: var(--btn-active);
+    transform: scale(0.97);
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.btn.action {
+    background-color: var(--action-bg);
+    color: var(--action-color);
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.btn.action:hover {
+    background-color: var(--action-hover);
+}
+
+.btn.operator {
+    background-color: var(--operator-bg);
+    color: var(--operator-color);
+    font-size: 3.5rem;
+    font-weight: 300;
+}
+
+.btn.operator:hover {
+    background-color: var(--operator-hover);
+}
+
+.btn.equals {
+    background: var(--equals-bg);
+    color: var(--equals-color);
+    font-size: 3.5rem;
+    font-weight: 300;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+}
+
+.btn.equals:hover {
+    filter: brightness(1.15);
+}
+
+.btn.equals:active {
+    transform: scale(0.97);
+}
+
+.btn-span-2-row {
+    grid-row: span 2;
+}
+
+.btn-span-2-col {
+    grid-column: span 2;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.display .current-operand {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@media (max-width: 480px) {
+    .current-operand {
+        font-size: 4.5rem;
+    }
+    .previous-operand {
+        font-size: 1.5rem;
+    }
+    .btn {
+        font-size: 2.2rem;
+    }
+    .btn.operator, .btn.equals {
+        font-size: 3rem;
+    }
+}
